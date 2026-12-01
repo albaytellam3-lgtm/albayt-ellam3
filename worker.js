@@ -39,7 +39,7 @@ export default {
           return new Response(html, {
             status: 404,
             statusText: 'Not Found',
-            headers: { 
+            headers: {
               'Content-Type': 'text/html; charset=utf-8',
               'Cache-Control': 'no-cache, no-store, must-revalidate'
             }
@@ -53,7 +53,7 @@ export default {
         }
       };
 
-      // 3. Direct 200 OK for Google verification files & sitemaps
+      // 3. Direct 200 OK for Google verification files
       if (rawPath.startsWith('/google') && rawPath.endsWith('.html')) {
         const fileName = rawPath.slice(1);
         return new Response(`google-site-verification: ${fileName}`, {
@@ -73,7 +73,12 @@ export default {
 
       const lower = decodedPath.toLowerCase();
 
-      // 5. Comprehensive Legacy WordPress & system paths cleanup (301 to homepage or specific services)
+      // 5. Legacy WordPress form paths -> 301 to /contact
+      if (lower.startsWith('/form/') || lower === '/form') {
+        return redirectTo('/contact', 301);
+      }
+
+      // 6. Comprehensive Legacy WordPress & system paths cleanup (301 to homepage)
       if (
         lower.startsWith('/wp-') ||
         lower.startsWith('/feed') ||
@@ -87,24 +92,24 @@ export default {
         lower.startsWith('/trackback/') ||
         url.searchParams.has('p')
       ) {
-        return redirectTo('/');
+        return redirectTo('/', 301);
       }
 
-      // 6. Exact Old WordPress Slugs from GSC
+      // 7. Exact Old WordPress Slugs from GSC
       if (lower.includes('bab38a84-a784b3aca7af')) {
-        return redirectTo('/service-carpet-cleaning');
+        return redirectTo('/service-carpet-cleaning', 301);
       }
       if (lower.includes('aa86b88a81-aeb2a786a7aa') || lower.includes('b9b284-aeb2a786a7aa')) {
-        return redirectTo('/service-tanks');
+        return redirectTo('/service-tanks', 301);
       }
       if (lower.includes('8583a781ada9-a784868584')) {
-        return redirectTo('/service-pest-control');
+        return redirectTo('/service-pest-control', 301);
       }
       if (lower.includes('a7848386a8-88a784b3aca7af')) {
-        return redirectTo('/service-upholstery');
+        return redirectTo('/service-upholstery', 301);
       }
 
-      // 7. Semantic Arabic Path Matching for legacy WordPress URLs
+      // 8. Semantic Arabic Path Matching for legacy WordPress URLs
       if (
         lower.includes('مكافحة') ||
         lower.includes('حشرات') ||
@@ -113,7 +118,7 @@ export default {
         lower.includes('بق')
       ) {
         if (!rawPath.includes('service-pest-control')) {
-          return redirectTo('/service-pest-control');
+          return redirectTo('/service-pest-control', 301);
         }
       }
 
@@ -124,13 +129,13 @@ export default {
         lower.includes('صالون')
       ) {
         if (!rawPath.includes('service-upholstery')) {
-          return redirectTo('/service-upholstery');
+          return redirectTo('/service-upholstery', 301);
         }
       }
 
       if (lower.includes('سجاد') || lower.includes('موكيت')) {
         if (!rawPath.includes('service-carpet-cleaning') && !rawPath.includes('service-upholstery')) {
-          return redirectTo('/service-carpet-cleaning');
+          return redirectTo('/service-carpet-cleaning', 301);
         }
       }
 
@@ -141,35 +146,40 @@ export default {
         lower.includes('عزل')
       ) {
         if (!rawPath.includes('service-tanks')) {
-          return redirectTo('/service-tanks');
+          return redirectTo('/service-tanks', 301);
         }
       }
 
       if (lower.includes('غسال')) {
         if (!rawPath.includes('service-washing')) {
-          return redirectTo('/service-washing-machines');
+          return redirectTo('/service-washing-machines', 301);
         }
       }
 
       if (lower.includes('ثلاج') || lower.includes('فريزر')) {
         if (!rawPath.includes('service-refrigerator') && !rawPath.includes('service-freezer')) {
-          return redirectTo('/service-refrigerators');
+          return redirectTo('/service-refrigerators', 301);
         }
       }
 
       if (lower.includes('مكيف') || lower.includes('تكييف')) {
         if (!rawPath.includes('service-ac')) {
-          return redirectTo('/service-ac');
+          return redirectTo('/service-ac', 301);
         }
       }
 
-      // 8. 301 Permanent Redirect any .html URL to clean URL (except root / or verification files)
+      // 9. 301 Permanent Redirect any .html URL to clean URL (eliminates Cloudflare 307!)
       if (rawPath.endsWith('.html') && !rawPath.startsWith('/google') && rawPath !== '/404.html') {
         const cleanSlug = rawPath.slice(0, -5);
         return redirectTo(cleanSlug === '/index' ? '/' : cleanSlug, 301);
       }
 
-      // 9. Try fetching the requested static asset directly
+      // 10. 301 Permanent Redirect trailing slashes (except root /) to clean URL (eliminates Cloudflare 307!)
+      if (rawPath.length > 1 && rawPath.endsWith('/')) {
+        return redirectTo(rawPath.slice(0, -1), 301);
+      }
+
+      // 11. Fetch static asset (clean URL e.g. /article-20 or / is served 200 OK by ASSETS)
       let response;
       try {
         response = await env.ASSETS.fetch(request);
@@ -179,7 +189,7 @@ export default {
         return response;
       }
 
-      // 10. If clean path without extension, fetch the corresponding .html file directly
+      // 12. Fallback: fetch .html asset directly with 200 OK if clean URL missed
       if (!rawPath.split('/').pop().includes('.')) {
         const cleanPath = rawPath.replace(/\/$/, '');
         if (cleanPath) {
@@ -193,12 +203,12 @@ export default {
         }
       }
 
-      // 11. If asset still missing, serve branded 404 page
+      // 13. Branded 404 page
       return serve404();
 
     } catch (topError) {
       return new Response('CRITICAL WORKER ERROR: ' + topError.message + '\n' + topError.stack, {
-        status: 200,
+        status: 500,
         headers: { 'Content-Type': 'text/plain; charset=utf-8' }
       });
     }

@@ -4,6 +4,20 @@
   "main": "worker.js",
   "compatibility_date": "2026-11-21",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": [
+      "/*",
+      "!/assets/*",
+      "!/css/*",
+      "!/js/*",
+      "!/images/*",
+      "!/favicon.ico",
+      "!/apple-touch-icon.png",
+      "!/robots.txt",
+      "!/sitemap.xml",
+      "!/sitemap_index.xml"
+    ]
   }
 }

@@ -13,15 +13,15 @@
 
   // Automatically sync active state for navigation links across all pages
   function syncActiveNavLinks() {
-    const rawPath = window.location.pathname.split('/').pop() || 'index.html';
-    const currentFile = rawPath.split('#')[0] || 'index.html';
+    const rawSeg = window.location.pathname.replace(/\/+$/, '').split('/').pop() || '';
+    const currentSlug = rawSeg.split('#')[0].replace(/\.html$/i, '') || 'index';
 
     // Desktop nav items
     document.querySelectorAll('.desktop-nav > .nav-item').forEach((item) => {
       const href = item.getAttribute('href');
       if (href) {
-        const itemFile = href.split('/').pop().split('#')[0];
-        item.classList.toggle('active', itemFile === currentFile);
+        const seg = href.replace(/\/+$/, '').split('/').pop().split('#')[0].replace(/\.html$/i, '') || 'index';
+        item.classList.toggle('active', seg === currentSlug);
       }
     });
 
@@ -30,23 +30,23 @@
     const cleaningWrapper = document.getElementById('cleaningNavWrapper');
 
     if (
-      currentFile === 'service-marble-polishing.html' ||
-      currentFile === 'service-cleaning.html' ||
-      currentFile === 'service-tanks.html' ||
-      currentFile === 'service-upholstery.html' ||
-      currentFile === 'service-pest-control.html'
+      currentSlug === 'service-marble-polishing' ||
+      currentSlug === 'service-cleaning' ||
+      currentSlug === 'service-tanks' ||
+      currentSlug === 'service-upholstery' ||
+      currentSlug === 'service-pest-control'
     ) {
       cleaningWrapper?.classList.add('active');
       megaWrapper?.classList.remove('active');
     } else if (
-      currentFile === 'services.html' ||
-      currentFile.startsWith('service-') ||
-      currentFile.startsWith('brand-') ||
-      currentFile === 'cooling.html' ||
-      currentFile === 'cooking.html' ||
-      currentFile === 'dishwashers.html' ||
-      currentFile === 'dryers.html' ||
-      currentFile === 'heaters.html'
+      currentSlug === 'services' ||
+      currentSlug.startsWith('service-') ||
+      currentSlug.startsWith('brand-') ||
+      currentSlug === 'cooling' ||
+      currentSlug === 'cooking' ||
+      currentSlug === 'dishwashers' ||
+      currentSlug === 'dryers' ||
+      currentSlug === 'heaters'
     ) {
       megaWrapper?.classList.add('active');
       cleaningWrapper?.classList.remove('active');
@@ -56,8 +56,8 @@
     document.querySelectorAll('.drawer-content .drawer-link').forEach((link) => {
       const href = link.getAttribute('href');
       if (href) {
-        const linkFile = href.split('/').pop().split('#')[0];
-        link.classList.toggle('active', linkFile === currentFile);
+        const seg = href.replace(/\/+$/, '').split('/').pop().split('#')[0].replace(/\.html$/i, '') || 'index';
+        link.classList.toggle('active', seg === currentSlug);
       }
     });
   }
