@@ -109,6 +109,20 @@ export default {
         return redirectTo('/service-upholstery', 301);
       }
 
+      // 7b. Explicit 301s for real legacy content URLs reported as 404 in GSC.
+      // Exact matches only; placed above the loose keyword logic so they take precedence.
+      const legacyExact = {
+        '/صيانة-البوتجازات-قبل-وبعد-شغل-البيت-ال': '/service-ovens',
+        '/مكافحة-الحشرات': '/service-pest-control',
+        '/تنظيف-الكنب-والسجاد-والموكيت': '/service-upholstery',
+        '/خدمات-مكافحة-الحشرات': '/service-pest-control',
+        '/رش-الدفان-حفر-الباطن': '/service-pest-control'
+      };
+      const decodedNoSlash = decodedPath.length > 1 ? decodedPath.replace(/\/+$/, '') : decodedPath;
+      if (legacyExact[decodedNoSlash]) {
+        return redirectTo(legacyExact[decodedNoSlash], 301);
+      }
+
       // 8. Semantic Arabic Path Matching for legacy WordPress URLs
       if (
         lower.includes('مكافحة') ||
