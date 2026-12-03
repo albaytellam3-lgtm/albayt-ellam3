@@ -1,0 +1,70 @@
+name: Add Google tag
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/add-google-tag.yml'
+permissions:
+  contents: write
+jobs:
+  add-tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Insert tag and call tracking
+        run: |
+          cat > add_tag.py <<'PYEOF'
+          import re, pathlib, sys
+          TAG = '''<!-- Google tag (GTM-WPZP5B3V) -->
+          <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WPZP5B3V"></script>
+          <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          </script>
+          <!-- Event snippet: click-to-call conversion -->
+          <script>
+          function gtag_report_conversion(url) {
+            var callback = function () {
+              if (typeof(url) != 'undefined') {
+                window.location = url;
+              }
+            };
+            gtag('event', 'conversion', {
+                'send_to': 'AW-18590122371/x_-9CMuPhcQdEIODu6BF',
+                'value': 1.0,
+                'currency': 'EGP',
+                'event_callback': callback
+            });
+            return false;
+          }
+          </script>
+          '''
+          MARK = 'GTM-WPZP5B3V'
+          tel_re = re.compile(r'<a\b(?P<attrs>[^>]*?\bhref="(?P<href>tel:[^"]*)"[^>]*)>')
+          def fix_tel(m):
+              attrs = m.group('attrs')
+              if 'onclick' in attrs: return m.group(0)
+              h = m.group('href')
+              return '<a%s onclick="return typeof gtag_report_conversion===\'function\'?gtag_report_conversion(\'%s\'):true;">' % (attrs, h)
+          tagged = onclick = 0
+          for p in pathlib.Path('.').rglob('*.html'):
+              if '.git' in p.parts: continue
+              s = p.read_text(encoding='utf-8'); o = s
+              if '<head>' in s and MARK not in s:
+                  s = s.replace('<head>', '<head>\n' + TAG, 1); tagged += 1
+              n = tel_re.sub(fix_tel, s)
+              if n != s: onclick += 1
+              s = n
+              if s != o: p.write_text(s, encoding='utf-8')
+          print('pages tagged:', tagged, '| files with tel onclick added:', onclick)
+          PYEOF
+          python3 add_tag.py
+          rm add_tag.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Add Google tag and click-to-call conversion"
+          git push
