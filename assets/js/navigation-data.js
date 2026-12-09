@@ -1,4 +1,4 @@
-/**
+﻿/**
  * navigation-data.js
  * Single Source of Truth for Appliance Categories, Brands, and Cross-Linked Landing Pages
  */
@@ -75,7 +75,7 @@ export const BRANDS = [
     badge: 'صناعة مصرية رائدة',
     logo: 'assets/images/brands/fresh-logo.png',
     hubUrl: 'brand-fresh.html',
-    tagline: 'مراكز صيانة فريش المعتمدة للأجهزة المنزلية بقطع غيار أصلية 100%',
+    tagline: 'مراكز صيانة فريش المعتمدة للأجهزة المنزلية بقطع غيار عالية الجودة',
     supportedApplianceIds: ['washing-machines', 'refrigerators', 'ovens-cookers', 'dishwashers', 'ac']
   },
   {
@@ -141,7 +141,7 @@ export const BRANDS = [
     badge: 'تقنية العبد',
     logo: 'assets/images/brands/white-point-logo.png',
     hubUrl: 'brand-white-point.html',
-    tagline: 'صيانة غسالات وثلاجات وايت بوينت بضمان معتمد واستجابة فورية',
+    tagline: 'صيانة غسالات وثلاجات وايت بوينت بضمان الخدمة واستجابة فورية',
     supportedApplianceIds: ['washing-machines', 'refrigerators']
   },
   {
@@ -160,10 +160,10 @@ export const BRANDS = [
     nameAr: 'كولدير',
     nameEn: 'Coldair',
     slug: 'coldair',
-    badge: 'خط ساخن مخصص: 0570406738',
-    phone: '0570406738',
-    phoneTel: 'tel:0570406738',
-    whatsapp: 'https://wa.me/966570406738',
+    badge: 'خط ساخن مخصص: 0577315840',
+    phone: '0577315840',
+    phoneTel: 'tel:0577315840',
+    whatsapp: 'https://wa.me/966577315840',
     logo: 'assets/images/brands/coldair-logo.png',
     hubUrl: 'service-coldair.html',
     tagline: 'صيانة كولدير المعتمدة لمبردات وموزعات المياه والثلاجات والديب فريزر',
@@ -206,3 +206,5 @@ export function getServiceLandingUrl(categoryId, brandId) {
   const key = `${categoryId}:${brandId}`;
   return routeMap[key] || `services/${categoryId}/${brandId}.html`;
 }
+
+

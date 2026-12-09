@@ -1,4 +1,4 @@
-/**
+﻿/**
  * sync-layout.js
  * Synchronizes both the centralized Navbar and Footer across ALL HTML pages in the project.
  * Run via: `node sync-layout.js`
@@ -164,16 +164,16 @@ htmlFiles.forEach(file => {
   content = content.replace(/aria-label=["']مدير الصيانة - الرئيسية["']/g, 'aria-label="البيت اللامع - الرئيسية"');
 
   // Update phone numbers
-  content = content.replace(/tel:\+?2010XXXXXXXX/g, 'tel:0570406738');
-  content = content.replace(/tel:\+?201278844434/g, 'tel:0570406738');
-  content = content.replace(/tel:\+?201271524415/g, 'tel:0570406738');
-  content = content.replace(/https:\/\/wa\.me\/2010XXXXXXXX/g, 'https://wa.me/966570406738');
-  content = content.replace(/https:\/\/wa\.me\/201278844434/g, 'https://wa.me/966570406738');
-  content = content.replace(/https:\/\/wa\.me\/201271524415/g, 'https://wa.me/966570406738');
-  content = content.replace(/010-XXXX-XXXX/g, '0570406738');
-  content = content.replace(/01278844434/g, '0570406738');
-  content = content.replace(/01271524415/g, '0570406738');
-  content = content.replace(/01012345678/g, '0570406738');
+  content = content.replace(/tel:\+?2010XXXXXXXX/g, 'tel:0577315840');
+  content = content.replace(/tel:\+?201278844434/g, 'tel:0577315840');
+  content = content.replace(/tel:\+?201271524415/g, 'tel:0577315840');
+  content = content.replace(/https:\/\/wa\.me\/2010XXXXXXXX/g, 'https://wa.me/966577315840');
+  content = content.replace(/https:\/\/wa\.me\/201278844434/g, 'https://wa.me/966577315840');
+  content = content.replace(/https:\/\/wa\.me\/201271524415/g, 'https://wa.me/966577315840');
+  content = content.replace(/010-XXXX-XXXX/g, '0577315840');
+  content = content.replace(/01278844434/g, '0577315840');
+  content = content.replace(/01271524415/g, '0577315840');
+  content = content.replace(/01012345678/g, '0577315840');
   content = content.replace(/placeholder=["']01xxxxxxxxx["']/g, 'placeholder="05xxxxxxxx"');
 
   // 5. Save file with clean UTF-8
@@ -182,3 +182,4 @@ htmlFiles.forEach(file => {
 });
 
 console.log(`Successfully synchronized Header & Footer across ${syncedCount} files!`);
+

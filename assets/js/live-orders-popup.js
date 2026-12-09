@@ -86,12 +86,12 @@
   }
 
   // Start after 2.5 seconds on page load
-  window.addEventListener('load', () => {
+  window.addEventListener('DOMContentLoaded', () => {
     createPopupElement();
     setTimeout(() => {
       showNextOrder();
       // Rotate every 9 seconds
       intervalId = setInterval(showNextOrder, 9000);
-    }, 5000);
+    }, 2500);
   });
 })();

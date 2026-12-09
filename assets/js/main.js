@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    البيت اللامع لخدمات النظافة والصيانة المنزلية العامة - ملف التفاعلات (Main JavaScript)
    ========================================================================== */
 
@@ -13,15 +13,15 @@
 
   // Automatically sync active state for navigation links across all pages
   function syncActiveNavLinks() {
-    const rawSeg = window.location.pathname.replace(/\/+$/, '').split('/').pop() || '';
-    const currentSlug = rawSeg.split('#')[0].replace(/\.html$/i, '') || 'index';
+    const rawPath = window.location.pathname.split('/').pop() || 'index.html';
+    const currentFile = rawPath.split('#')[0] || 'index.html';
 
     // Desktop nav items
     document.querySelectorAll('.desktop-nav > .nav-item').forEach((item) => {
       const href = item.getAttribute('href');
       if (href) {
-        const seg = href.replace(/\/+$/, '').split('/').pop().split('#')[0].replace(/\.html$/i, '') || 'index';
-        item.classList.toggle('active', seg === currentSlug);
+        const itemFile = href.split('/').pop().split('#')[0];
+        item.classList.toggle('active', itemFile === currentFile);
       }
     });
 
@@ -30,23 +30,23 @@
     const cleaningWrapper = document.getElementById('cleaningNavWrapper');
 
     if (
-      currentSlug === 'service-marble-polishing' ||
-      currentSlug === 'service-cleaning' ||
-      currentSlug === 'service-tanks' ||
-      currentSlug === 'service-upholstery' ||
-      currentSlug === 'service-pest-control'
+      currentFile === 'service-marble-polishing.html' ||
+      currentFile === 'service-cleaning.html' ||
+      currentFile === 'service-tanks.html' ||
+      currentFile === 'service-upholstery.html' ||
+      currentFile === 'service-pest-control.html'
     ) {
       cleaningWrapper?.classList.add('active');
       megaWrapper?.classList.remove('active');
     } else if (
-      currentSlug === 'services' ||
-      currentSlug.startsWith('service-') ||
-      currentSlug.startsWith('brand-') ||
-      currentSlug === 'cooling' ||
-      currentSlug === 'cooking' ||
-      currentSlug === 'dishwashers' ||
-      currentSlug === 'dryers' ||
-      currentSlug === 'heaters'
+      currentFile === 'services.html' ||
+      currentFile.startsWith('service-') ||
+      currentFile.startsWith('brand-') ||
+      currentFile === 'cooling.html' ||
+      currentFile === 'cooking.html' ||
+      currentFile === 'dishwashers.html' ||
+      currentFile === 'dryers.html' ||
+      currentFile === 'heaters.html'
     ) {
       megaWrapper?.classList.add('active');
       cleaningWrapper?.classList.remove('active');
@@ -56,8 +56,8 @@
     document.querySelectorAll('.drawer-content .drawer-link').forEach((link) => {
       const href = link.getAttribute('href');
       if (href) {
-        const seg = href.replace(/\/+$/, '').split('/').pop().split('#')[0].replace(/\.html$/i, '') || 'index';
-        link.classList.toggle('active', seg === currentSlug);
+        const linkFile = href.split('/').pop().split('#')[0];
+        link.classList.toggle('active', linkFile === currentFile);
       }
     });
   }
@@ -506,8 +506,8 @@
           <strong>تم استلام بيانات طلبك بنجاح!</strong><br>
           سيتواصل معك ممثل خدمة العملاء في أقرب وقت لتأكيد الموعد ونوع الخدمة.<br>
           للحصول على خدمة فورية الآن، يمكنك الاتصال مباشرة على: 
-          <a href="tel:0570406738" style="color:#059669;font-weight:bold;">0570406738</a> أو مراسلتنا عبر 
-          <a href="https://wa.me/966570406738" target="_blank" rel="noopener" style="color:#25d366;font-weight:bold;">واتساب</a>.
+          <a href="tel:0577315840" style="color:#059669;font-weight:bold;">0577315840</a> أو مراسلتنا عبر 
+          <a href="https://wa.me/966577315840" target="_blank" rel="noopener" style="color:#25d366;font-weight:bold;">واتساب</a>.
         `;
         feedback.style.display = 'block';
         form.reset();
@@ -546,3 +546,4 @@
     checkDynamicNavbar(initApp);
   }
 })();
+
