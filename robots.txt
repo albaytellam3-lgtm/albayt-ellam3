@@ -1,4 +1,5 @@
 User-agent: *
+Disallow: /components/
 Allow: /
 
 Sitemap: https://albayt-ellam3.com/sitemap.xml
